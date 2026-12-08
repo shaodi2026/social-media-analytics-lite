@@ -1,0 +1,44 @@
+# social-media-analytics-lite
+
+> Zero-dependency Python 3.11+ toolkit for multi-platform social media
+> analytics: import post data, compute engagement rates, rank content,
+> find the best posting times, and generate Markdown weekly reports.
+
+## What it does
+
+- Import posts from CSV or JSON. Headers may be Chinese or English
+  (platform/平台, published_at/发布时间, reads/阅读量, likes/点赞,
+  comments/评论, shares/转发, followers_gained/涨粉, optional title/标题).
+  Bad rows are reported with their line number instead of aborting.
+- Engagement rate = (likes + comments + shares) / reads. Posts with
+  zero reads get rate 0.0 and are excluded from mean-rate averages.
+- Aggregate by platform and by day / ISO week / month.
+- Rank content by engagement rate, reads, followers gained, interactions
+  or likes; Top/Bottom lists and platform comparison included.
+- Best posting-time analysis by hour of day and weekday, with
+  minimum-sample warnings when data is thin.
+- Markdown weekly report with overview, week-over-week changes,
+  platform comparison, Top content and timing suggestions.
+
+## Who it is for
+
+Content creators, social-media operators and small teams who export post
+statistics from platforms such as WeChat, Xiaohongshu, Bilibili, Weibo or
+X and want a quick, scriptable weekly review without a spreadsheet
+marathon or a paid analytics SaaS.
+
+## Install and run
+
+No third-party dependencies. Python 3.11 or newer.
+
+    pip install .
+    # or run from source:
+    PYTHONPATH=src python3 examples/demo.py
+
+Tests: PYTHONPATH=src python3 -m unittest discover -s tests
+
+## Services
+
+Built for content-marketing services: weekly account data reports,
+content performance reviews, and posting-time optimization delivered on
+top of this open-source core. MIT licensed.
